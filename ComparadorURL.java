@@ -21,6 +21,11 @@ public class ComparadorURL {
         System.out.println("Dame la segunda URL:");
         String url2 = teclado.nextLine();
 
+        long sumaURL1 = 0;
+        int contenidoURL1 = 0;
+        boolean funcionaURL1 = true;
+    
+
         teclado.close();
     }
     
