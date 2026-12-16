@@ -77,6 +77,30 @@ public class ComparadorURL {
             funcionaURL1 = false;
         }
 
+        if (funcionaURL1){
+
+            double tiempoURL1 = sumaURL1 / 3.0 / 1000000;
+
+            System.out.println("Primera URL: " + contenidoURL1 + " caracteres");
+            System.out.println("Tiempo medio: " + tiempoURL1 + " ms");
+
+            if (primerTiempo || tiempoURL1 < menorTiempo){
+
+                menorTiempo = tiempoURL1;
+
+                webMasRapida = url1;
+
+                primerTiempo = false;
+            }
+
+            if (contenidoURL1 > numeroCaracteresMayor){
+
+                numeroCaracteresMayor = contenidoURL1;
+
+                contenidoMayor = url1;
+            }
+        }
+
 
 
 
