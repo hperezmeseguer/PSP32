@@ -54,6 +54,27 @@ public class ComparadorURL {
                 }
             }
 
+        } catch (HttpTimeoutException e){
+
+            System.out.println("Error: La primera URL no responde. Tiempo agotado");
+
+            funcionaURL1 = false;
+
+        } catch (IOException e){
+
+            System.out.println("La primera URL no responde");
+
+            funcionaURL1 = false;
+
+        } catch (InterruptedException e){
+
+            System.out.println("Petición interrumpida");
+            funcionaURL1 = false;
+
+        } catch (IllegalArgumentException e){
+
+            System.out.println("La primera URL no es válida");
+            funcionaURL1 = false;
         }
 
 
