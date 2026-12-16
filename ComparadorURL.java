@@ -102,14 +102,78 @@ public class ComparadorURL {
         }
 
 
-
-
-
-
-
         long sumaURL2 = 0;
         int contenidoURL2 = 0;
         boolean funcionaURL2 = true;
+
+        try {
+
+            HttpRequest peticion2 = HttpRequest.newBuilder()
+                    .uri(URI.create(url1)).timeout(Duration.ofSeconds(3))
+                    .GET().build();
+
+            for (int i = 0; i < 3; i++){
+
+                long tiempoInicial = System.nanoTime();
+
+                HttpResponse<String> respuesta = cliente.send(peticion2, HttpResponse.BodyHandlers.ofString());
+
+                long tiempoFinal = System.nanoTime();
+
+                sumaURL2 = sumaURL2 + (tiempoFinal - tiempoInicial);
+
+                if (i == 0){
+
+                    contenidoURL2 = respuesta.body().length();
+                }
+            }
+
+        } catch (HttpTimeoutException e){
+
+            System.out.println("Error: La segunda URL no responde. Tiempo agotado");
+
+            funcionaURL2 = false;
+
+        } catch (IOException e){
+
+            System.out.println("La segunda URL no responde");
+
+            funcionaURL2 = false;
+
+        } catch (InterruptedException e){
+
+            System.out.println("Petición interrumpida");
+            funcionaURL2 = false;
+
+        } catch (IllegalArgumentException e){
+
+            System.out.println("La segunda URL no es válida");
+            funcionaURL2 = false;
+        }
+
+        if (funcionaURL2){
+
+            double tiempoURL2 = sumaURL2 / 3.0 / 1000000;
+
+            System.out.println("Primera URL: " + contenidoURL1 + " caracteres");
+            System.out.println("Tiempo medio: " + tiempoURL2 + " ms");
+
+            if (primerTiempo || tiempoURL2 < menorTiempo){
+
+                menorTiempo = tiempoURL2;
+
+                webMasRapida = url1;
+
+                primerTiempo = false;
+            }
+
+            if (contenidoURL2 > numeroCaracteresMayor){
+
+                numeroCaracteresMayor = contenidoURL2;
+
+                contenidoMayor = url1;
+            }
+        }
     
 
 
