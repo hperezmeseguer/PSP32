@@ -109,7 +109,7 @@ public class ComparadorURL {
         try {
 
             HttpRequest peticion2 = HttpRequest.newBuilder()
-                    .uri(URI.create(url1)).timeout(Duration.ofSeconds(3))
+                    .uri(URI.create(url2)).timeout(Duration.ofSeconds(3))
                     .GET().build();
 
             for (int i = 0; i < 3; i++){
@@ -155,7 +155,7 @@ public class ComparadorURL {
 
             double tiempoURL2 = sumaURL2 / 3.0 / 1000000;
 
-            System.out.println("Primera URL: " + contenidoURL1 + " caracteres");
+            System.out.println("Primera URL: " + contenidoURL2 + " caracteres");
             System.out.println("Tiempo medio: " + tiempoURL2 + " ms");
 
             if (primerTiempo || tiempoURL2 < menorTiempo){
