@@ -21,10 +21,29 @@ public class ComparadorURL {
         System.out.println("Dame la segunda URL:");
         String url2 = teclado.nextLine();
 
+        double menorTiempo = 0;
+        String webMasRapida = "";
+        boolean primerTiempo = true;
+        int numeroCaracteresMayor = 0;
+        String contenidoMayor = "";
+
         long sumaURL1 = 0;
         int contenidoURL1 = 0;
         boolean funcionaURL1 = true;
+
+        long sumaURL2 = 0;
+        int contenidoURL2 = 0;
+        boolean funcionaURL2 = true;
     
+
+
+
+
+
+
+
+
+
 
         teclado.close();
     }
