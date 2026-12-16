@@ -187,7 +187,7 @@ public class ComparadorURL {
 
             double tiempoURL2 = sumaURL2 / 3.0 / 1000000;
 
-            System.out.println("Primera URL: " + contenidoURL2 + " caracteres");
+            System.out.println("Segunda URL: " + contenidoURL2 + " caracteres");
             System.out.println("Tiempo medio: " + tiempoURL2 + " ms");
 
             if (primerTiempo || tiempoURL2 < menorTiempo){
