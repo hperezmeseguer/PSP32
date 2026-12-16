@@ -162,7 +162,7 @@ public class ComparadorURL {
 
                 menorTiempo = tiempoURL2;
 
-                webMasRapida = url1;
+                webMasRapida = url2;
 
                 primerTiempo = false;
             }
@@ -171,19 +171,22 @@ public class ComparadorURL {
 
                 numeroCaracteresMayor = contenidoURL2;
 
-                contenidoMayor = url1;
+                contenidoMayor = url2;
             }
         }
-    
 
+        if (!webMasRapida.isEmpty()) {
 
+            System.out.println("La web más rápida es: " + webMasRapida
+                    + " con una media de " + menorTiempo + " ms");
 
+            System.out.println("La web con más contenido es: " + contenidoMayor
+                    + " con " + numeroCaracteresMayor + " caracteres");
 
+        } else {
 
-
-
-
-
+            System.out.println("Ninguna URL responde");
+        }
 
         teclado.close();
     }
