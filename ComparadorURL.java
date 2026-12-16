@@ -31,6 +31,37 @@ public class ComparadorURL {
         int contenidoURL1 = 0;
         boolean funcionaURL1 = true;
 
+
+        try {
+
+            HttpRequest peticion1 = HttpRequest.newBuilder()
+                    .uri(URI.create(url1)).timeout(Duration.ofSeconds(3))
+                    .GET().build();
+
+            for (int i = 0; i < 3; i++){
+
+                long tiempoInicial = System.nanoTime();
+
+                HttpResponse<String> respuesta = cliente.send(peticion1, HttpResponse.BodyHandlers.ofString());
+
+                long tiempoFinal = System.nanoTime();
+
+                sumaURL1 = sumaURL1 + (tiempoFinal - tiempoInicial);
+
+                if (i == 0){
+
+                    contenidoURL1 = respuesta.body().length();
+                }
+            }
+
+        }
+
+
+
+
+
+
+
         long sumaURL2 = 0;
         int contenidoURL2 = 0;
         boolean funcionaURL2 = true;
